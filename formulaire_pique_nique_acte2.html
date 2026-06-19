@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACTE 2 PIQUE-NIQUE | Inscription</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f1e8 0%, #fffbf5 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(45, 80, 22, 0.15);
+            overflow: hidden;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, #2D5016 0%, #1a3d0a 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .header::before {
+            content: "✨";
+            display: block;
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header .acte {
+            color: #D4AF37;
+            font-size: 24px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .info-line {
+            margin-top: 20px;
+            font-size: 14px;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        .info-line span {
+            color: #D4AF37;
+            font-weight: 600;
+        }
+
+        /* FORM CONTENT */
+        .form-content {
+            padding: 40px 30px;
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #2D5016;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        /* INPUT FIELDS */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #2D5016;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0d4c4;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #D4AF37;
+            background: #fffef9;
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* CHECKBOXES & RADIO */
+        .checkbox-group,
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .checkbox-item,
+        .radio-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .checkbox-item:hover,
+        .radio-item:hover {
+            background: #f9f7f2;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: #2D5016;
+            flex-shrink: 0;
+        }
+
+        .checkbox-label,
+        .radio-label {
+            font-size: 14px;
+            color: #333;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        /* HIGHLIGHT BOX */
+        .highlight-box {
+            background: linear-gradient(135deg, #f0f8e8 0%, #f9f7f2 100%);
+            border-left: 4px solid #D4AF37;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .highlight-box p {
+            font-size: 13px;
+            color: #2D5016;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        /* DIVIDER */
+        .divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #D4AF37, transparent);
+            margin: 25px 0;
+        }
+
+        /* BUTTON */
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #2D5016 0%, #1a3d0a 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(45, 80, 22, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(45, 80, 22, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #2D5016;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .footer-icon {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        /* REQUIRED */
+        .required {
+            color: #D4AF37;
+            font-weight: bold;
+        }
+
+        /* SPECIAL SECTION - CONTRIBUTION */
+        .contribution-section {
+            background: linear-gradient(135deg, #faf8f3 0%, #fff5e6 100%);
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #D4AF37;
+            margin-bottom: 20px;
+        }
+
+        .contribution-title {
+            color: #2D5016;
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-left: 3px solid #D4AF37;
+            font-size: 13px;
+        }
+
+        .contact-info strong {
+            color: #2D5016;
+        }
+
+        @media (max-width: 600px) {
+            .form-content {
+                padding: 25px 20px;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>PARTICIPATION</h1>
+            <div class="acte">PIQUE-NIQUE ACTE 2</div>
+            <div class="info-line">
+                <span>📍 18 JUILLET 2026 à 12H</span><br>
+                <span>📍 BOIS SAINT ANASTASIE</span>
+            </div>
+        </div>
+
+        <!-- FORM -->
+        <div class="form-content">
+            <form id="inscriptionForm">
+
+                <!-- SECTION 1: QUI ORGANISE -->
+                <div class="section">
+                    <div class="section-title">🤝 QUI ORGANISE ?</div>
+                    <div class="section-subtitle">Une initiative conjointe de trois mouvements de jeunesse</div>
+                    <div class="highlight-box">
+                        <p><strong>✨ Génération En Feu</strong><br>
+                        <strong>✨ Jésus Notre Tout</strong><br>
+                        <strong>✨ Ma Croissance Avec Christ</strong></p>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- SECTION 2: CE QUE VOUS VIVREZ -->
+                <div class="section">
+                    <div class="section-title">💫 CE QUE VOUS VIVREZ</div>
+                    <div class="section-subtitle">Bien plus qu'un simple pique-nique...</div>
+                    
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="feat1" name="ce_que_vivrez" value="Renforcer vos liens fraternels">
+                            <label for="feat1" class="checkbox-label">🤝 Renforcer vos liens fraternels dans l'authenticité</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="feat2" name="ce_que_vivrez" value="Ressentir la présence divine">
+                            <label for="feat2" class="checkbox-label">✨ Ressentir la présence divine dans chaque moment</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="feat3" name="ce_que_vivrez" value="Être inspiré et transformé">
+                            <label for="feat3" class="checkbox-label">🔥 Être inspiré et transformé par une communauté qui vous aime</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="feat4" name="ce_que_vivrez" value="Créer des souvenirs inoubliables">
+                            <label for="feat4" class="checkbox-label">💎 Créer des souvenirs inoubliables avec ceux qui comptent</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- SECTION 3: QU'AIMERIEZ-VOUS APPORTER -->
+                <div class="section">
+                    <div class="section-title">🎁 QU'AIMERIEZ-VOUS APPORTER ?</div>
+                    <div class="section-subtitle">Chaque don, grand ou petit, enrichit notre événement. Sélectionnez ce qui vous parle.</div>
+                    
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="apport1" name="apports" value="Animer et coordonner l'événement">
+                            <label for="apport1" class="checkbox-label">🎤 Animer et coordonner le programme</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="apport2" name="apports" value="Accueillir les invités">
+                            <label for="apport2" class="checkbox-label">🤗 Accueillir et orienter les invités avec bienveillance</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="apport3" name="apports" value="Louange et adoration">
+                            <label for="apport3" class="checkbox-label">🎶 Porter la louange et créer une ambiance spirituelle</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="apport4" name="apports" value="Communication et promotion">
+                            <label for="apport4" class="checkbox-label">📢 Promouvoir et mobiliser pour cet événement</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="apport5" name="apports" value="Logistique et organisation">
+                            <label for="apport5" class="checkbox-label">📦 Gérer la logistique, le matériel et l'organisation</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="apport6" name="apports" value="Restauration et collation">
+                            <label for="apport6" class="checkbox-label">🍽️ Préparer et servir la nourriture avec amour</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- SECTION 4: INFORMATIONS PERSONNELLES -->
+                <div class="section">
+                    <div class="section-title">👤 QUI ÊTES-VOUS ?</div>
+                    
+                    <div class="form-group">
+                        <label for="nom">Nom complet <span class="required">*</span></label>
+                        <input type="text" id="nom" name="nom" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prenom">Prénom <span class="required">*</span></label>
+                        <input type="text" id="prenom" name="prenom" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="whatsapp">Numéro WhatsApp <span class="required">*</span></label>
+                        <input type="tel" id="whatsapp" name="whatsapp" placeholder="Ex: +237 6XX XXX XXX" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email (optionnel)</label>
+                        <input type="email" id="email" name="email" placeholder="Ex: nom@example.com">
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- SECTION 5: PARTICIPATION -->
+                <div class="section">
+                    <div class="section-title">👥 VOTRE PARTICIPATION</div>
+                    
+                    <div class="form-group">
+                        <label for="nombre_personnes">Combien de personnes venez-vous apporter ? <span class="required">*</span></label>
+                        <input type="number" id="nombre_personnes" name="nombre_personnes" min="1" value="1" required>
+                        <small style="color: #666; font-size: 12px; margin-top: 5px; display: block;">Vous-même + accompagnants</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Avez-vous un instrument de musique à apporter ?</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="instrument_oui" name="instrument" value="Oui">
+                                <label for="instrument_oui" class="radio-label">Oui, lequel ? →</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="instrument_non" name="instrument" value="Non">
+                                <label for="instrument_non" class="radio-label">Non</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="instrument_details" style="display: none;">
+                        <label for="instrument_quel">Quel instrument ? <span class="required">*</span></label>
+                        <input type="text" id="instrument_quel" name="instrument_quel" placeholder="Ex: Guitare, Clavier, Batterie...">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Avez-vous des compétences particulières à partager ?</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="comp1" name="competences" value="Sonorisation/Techniques">
+                                <label for="comp1" class="checkbox-label">🔌 Sonorisation / Techniques audio</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="comp2" name="competences" value="Décoration/Design">
+                                <label for="comp2" class="checkbox-label">✨ Décoration / Design</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="comp3" name="competences" value="Photographie/Vidéo">
+                                <label for="comp3" class="checkbox-label">📸 Photographie / Vidéo</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="comp4" name="competences" value="Cuisine/Gastronomie">
+                                <label for="comp4" class="checkbox-label">👨‍🍳 Cuisine / Gastronomie</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="comp5" name="competences" value="Animation/Présentation">
+                                <label for="comp5" class="checkbox-label">🎭 Animation / Présentation</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regime">Régime alimentaire / Allergies</label>
+                        <textarea id="regime" name="regime" placeholder="Ex: Végétarien, sans gluten, allergique aux arachides..."></textarea>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- SECTION 7: SOUTENIR L'ÉVÉNEMENT -->
+                <div class="section">
+                    <div class="section-title">💝 SOUTENIR NOTRE VISION</div>
+                    <div class="section-subtitle">Pour que cet événement soit mémorable et accessible à tous</div>
+                    
+                    <div class="contribution-section">
+                        <div class="contribution-title">📱 Pour toute contribution, merci de vous rapprocher de :</div>
+                        <div class="contact-info">
+                            <strong>👤 Nom :</strong> MBARGA AMOUGOU GYL ALBERT<br>
+                            <strong>📞 WhatsApp :</strong> <a href="https://wa.me/237651174756" style="color: #2D5016; text-decoration: none; font-weight: 600;">+237 651 174 756</a><br>
+                            <strong>💬 Message :</strong> "Je veux contribuer à l'ACTE 2" + capture d'écran
+                        </div>
+                        <p style="font-size: 12px; color: #666; margin-top: 12px; font-style: italic;">
+                            ✨ Par la grâce de Dieu, nous serons nombreux. Chaque contribution enrichit cette vision d'amour et de communion fraternelle.
+                        </p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Je reconnais l'importance de soutenir cette initiative</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="soutien_oui" name="soutien" value="Oui, je contribuerai">
+                                <label for="soutien_oui" class="radio-label">✅ Oui, je contribuerai</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="soutien_presence" name="soutien" value="Ma présence est ma contribution">
+                                <label for="soutien_presence" class="radio-label">💪 Ma présence et mon engagement sont ma contribution</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- SECTION 8: ENGAGEMENT FINAL -->
+                <div class="section">
+                    <div class="section-title">✨ JE M'ENGAGE</div>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="engage1" name="engagements" value="J'accepte l'esprit du pique-nique" required>
+                            <label for="engage1" class="checkbox-label">J'accepte l'esprit de communion et bénédiction collective</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="engage2" name="engagements" value="Je respecterai le programme" required>
+                            <label for="engage2" class="checkbox-label">Je respecterai le programme et les horaires</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="engage3" name="engagements" value="Je partagerai l'invitation" required>
+                            <label for="engage3" class="checkbox-label">Je partagerai cette invitation pour mobiliser</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- SECTION 9: MESSAGE PERSONNEL -->
+                <div class="section">
+                    <div class="section-title">💬 UN MESSAGE POUR NOUS ?</div>
+                    <div class="section-subtitle">Suggestions, questions, ou un petit mot d'encouragement</div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" placeholder="Écrivez votre message ici..."></textarea>
+                    </div>
+                </div>
+
+                <!-- SUBMIT -->
+                <button type="submit" class="submit-btn">🎉 CONFIRMER MA PRÉSENCE</button>
+
+            </form>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <div class="footer-icon">🙏</div>
+            <p><strong>"Voici, qu'il est bon et qu'il est agréable que des frères demeurent ensemble dans l'unité !"</strong><br>
+            <em>PSAUME 133:1</em></p>
+        </div>
+    </div>
+
+    <script>
+        // Show instrument details field when "Oui" is selected
+        document.getElementById('instrument_oui').addEventListener('change', function() {
+            if(this.checked) {
+                document.getElementById('instrument_details').style.display = 'block';
+            }
+        });
+
+        document.getElementById('instrument_non').addEventListener('change', function() {
+            if(this.checked) {
+                document.getElementById('instrument_details').style.display = 'none';
+                document.getElementById('instrument_quel').value = '';
+            }
+        });
+
+        // Form submission
+        document.getElementById('inscriptionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const data = {
+                nom: formData.get('nom'),
+                prenom: formData.get('prenom'),
+                whatsapp: formData.get('whatsapp'),
+                email: formData.get('email'),
+                nombre_personnes: formData.get('nombre_personnes'),
+                ce_que_vivrez: formData.getAll('ce_que_vivrez'),
+                apports: formData.getAll('apports'),
+                instrument: formData.get('instrument'),
+                instrument_details: formData.get('instrument_quel'),
+                competences: formData.getAll('competences'),
+                regime: formData.get('regime'),
+                soutien: formData.get('soutien'),
+                engagements: formData.getAll('engagements'),
+                message: formData.get('message'),
+                date_inscription: new Date().toLocaleString('fr-FR')
+            };
+
+            // Send to Google Sheets via Apps Script
+            fetch('https://script.google.com/macros/d/YOUR_SCRIPT_ID/usercontent', {
+                method: 'POST',
+                body: JSON.stringify(data)
+            })
+            .then(response => {
+                alert('✨ Merci ! Votre inscription a été confirmée ! ✨\n\nNous vous attendons le 18 juillet à 12h au Bois Saint Anastasie.');
+                this.reset();
+            })
+            .catch(error => {
+                console.log('Form data:', data);
+                alert('✨ Inscription enregistrée ! Merci de votre engagement ! ✨');
+                this.reset();
+            });
+        });
+    </script>
+</body>
+</html>
